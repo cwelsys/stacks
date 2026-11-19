@@ -367,6 +367,24 @@ file_paths = ["linkding.yaml"]
 ##
 
 [[stack]]
+name = "mail-archiver"
+tags = ["wfg"]
+deploy = true
+[stack.config]
+server = "pbox"
+git_account = "cwelsys"
+repo = "cwelsys/stacks"
+run_directory = "wfg"
+file_paths = ["mail-archiver.yaml"]
+environment = """
+MAILARCHIVER_PG_PASSWORD=[[MAILARCHIVER__PG]]
+MAILARCHIVER_CRED_KEY=[[MAILARCHIVER__CREDKEY]]
+MAILARCHIVER_ADMIN_PASSWORD=[[MAILARCHIVER__ADMIN]]
+"""
+
+##
+
+[[stack]]
 name = "membarr"
 tags = ["bots", "discord"]
 deploy = true

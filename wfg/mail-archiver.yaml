@@ -1,0 +1,67 @@
+services:
+  mail-archiver:
+    image: s1t5/mailarchiver:2611.2
+    container_name: mail-archiver
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=db;Database=MailArchiver;Username=mailuser;Password=${MAILARCHIVER_PG_PASSWORD};
+      - Authentication__Username=admin
+      - Authentication__Password=${MAILARCHIVER_ADMIN_PASSWORD}
+      - Authentication__SessionTimeoutMinutes=240
+      - Security__CredentialEncryptionKey=${MAILARCHIVER_CRED_KEY}
+      - Api__Enabled=false
+      - Mcp__Enabled=false
+      - MailSync__IntervalMinutes=15
+      - MailSync__MaxConcurrentSyncs=1
+      - MailSync__FullSyncIntervalHours=24
+      - MailSync__GlobalExcludedFolders__0=Calendar
+      - MailSync__GlobalExcludedFolders__1=Contacts
+      - RawMessages__Enabled=true
+      - RawMessages__Storage=filesystem
+      - RawMessages__MaxMessageSizeMb=0
+      - RawMessages__IncludeGraph=true
+      - RawMessages__FileSystem__BasePath=RawMessages
+      - DeletionPolicy__DeletionAllowed=false
+      - TimeZone__DisplayTimeZoneId=America/New_York
+      - ReleaseNotes__UpdateHintEnabled=false
+      - AllowedHosts=ma.iplawsolutions.com
+      - Logging__LogLevel__MailArchiver.Services.Providers.Graph.GraphMailArchiver=Warning
+    volumes:
+      - /mnt/wfg/mail-archiver/data-protection-keys:/app/DataProtection-Keys
+      - /mnt/wfg/mail-archiver/raw-messages:/app/RawMessages
+      - /mnt/wfg/mail-archiver/logs:/app/logs
+    networks:
+      - wfg
+      - stack
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    labels:
+      - traefik.wfg=true
+      - traefik.http.routers.mail-archiver.rule=Host(`ma.iplawsolutions.com`)
+      - traefik.http.services.mail-archiver.loadbalancer.server.port=5000
+
+  db:
+    image: postgres:17-alpine
+    container_name: mail-archiver-db
+    environment:
+      POSTGRES_DB: MailArchiver
+      POSTGRES_USER: mailuser
+      POSTGRES_PASSWORD: ${MAILARCHIVER_PG_PASSWORD}
+    volumes:
+      - /mnt/wfg/mail-archiver/postgres-data:/var/lib/postgresql/data
+    networks:
+      - stack
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mailuser -d MailArchiver"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  wfg:
+    external: true
+  stack:
+    internal: true
