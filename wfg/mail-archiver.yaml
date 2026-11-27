@@ -80,7 +80,27 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  pim-export:
+    image: python:3.13-alpine
+    container_name: mail-archiver-pim-export
+    environment:
+      TENANT_ID: 7a3e3d10-f17a-4a7d-b84d-9e6035631207
+      CLIENT_ID: 6e2c8c10-9857-4b7b-9c11-7ec35a1cfef5
+      CLIENT_SECRET: ${MAILARCHIVER_GRAPH_SECRET}
+      MAILBOXES: books@iplawsolutions.com,dmarc@iplawsolutions.com,docketing@iplawsolutions.com,mail@iplawsolutions.com,Patents@iplawsolutions.com,scans@iplawsolutions.com,Trademarks@iplawsolutions.com,ekpe@iplawsolutions.com,flaxman@iplawsolutions.com,john@autopat.com,sgitler@iplawsolutions.com,welsh@iplawsolutions.com
+    command: ["python3", "-I", "-u", "/usr/local/bin/pim-export.py", "--daemon"]
+    configs:
+      - source: pim-export
+        target: /usr/local/bin/pim-export.py
+    volumes:
+      - /mnt/wfg/mail-archiver/pim:/out
+    networks:
+      - egress
+    restart: unless-stopped
+
 configs:
+  pim-export:
+    file: ./mail-archiver-pim-export.py
   db-backup:
     content: |
       set -eu
@@ -107,3 +127,4 @@ networks:
     external: true
   stack:
     internal: true
+  egress: {}
