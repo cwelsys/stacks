@@ -23,7 +23,7 @@ services:
       - DeletionPolicy__DeletionAllowed=false
       - TimeZone__DisplayTimeZoneId=America/New_York
       - ReleaseNotes__UpdateHintEnabled=false
-      - AllowedHosts=ma.iplawsolutions.com
+      - AllowedHosts=ma.iplawsolutions.com;localhost
       - Logging__LogLevel__MailArchiver.Services.Providers.Graph.GraphMailArchiver=Warning
     volumes:
       - /mnt/wfg/mail-archiver/data-protection-keys:/app/DataProtection-Keys
