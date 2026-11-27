@@ -1,6 +1,6 @@
 services:
   mail-archiver:
-    image: s1t5/mailarchiver:2611.2
+    image: s1t5/mailarchiver:2611.3.1
     container_name: mail-archiver
     environment:
       - ConnectionStrings__DefaultConnection=Host=db;Database=MailArchiver;Username=mailuser;Password=${MAILARCHIVER_PG_PASSWORD};
