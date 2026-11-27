@@ -11,7 +11,7 @@ services:
       - Api__Enabled=false
       - Mcp__Enabled=false
       - MailSync__IntervalMinutes=15
-      - MailSync__MaxConcurrentSyncs=1
+      - MailSync__MaxConcurrentSyncs=3
       - MailSync__FullSyncIntervalHours=24
       - MailSync__GlobalExcludedFolders__0=Calendar
       - MailSync__GlobalExcludedFolders__1=Contacts
