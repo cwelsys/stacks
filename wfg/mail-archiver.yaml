@@ -49,7 +49,11 @@ services:
       POSTGRES_USER: mailuser
       POSTGRES_PASSWORD: ${MAILARCHIVER_PG_PASSWORD}
     volumes:
-      - /mnt/wfg/mail-archiver/postgres-data:/var/lib/postgresql/data
+      - type: bind
+        source: /mnt/bool/wfg-db/postgres-data
+        target: /var/lib/postgresql/data
+        bind:
+          create_host_path: false
       - pgsock:/var/run/postgresql
     networks:
       - stack
@@ -67,7 +71,7 @@ services:
     environment:
       TZ: America/New_York
     entrypoint: ["/bin/sh", "-c"]
-    command: ["echo '30 0 * * * /bin/sh /usr/local/bin/db-backup >/proc/1/fd/1 2>&1' | crontab - && exec crond -f -l 8"]
+    command: ["echo '30 0 * * 0 /bin/sh /usr/local/bin/db-backup >/proc/1/fd/1 2>&1' | crontab - && exec crond -f -l 8"]
     configs:
       - source: db-backup
         target: /usr/local/bin/db-backup
@@ -107,17 +111,14 @@ configs:
       cd /backup
       start=$$(date +%s)
       trap 'echo "$$(date -Iseconds) FAILED after $$(( $$(date +%s) - start ))s" | tee -a log' EXIT
-      rm -rf base.new noattach.sql.new
+      rm -rf base.new
       pg_basebackup -h /var/run/postgresql -U mailuser -D base.new -Fp -X stream -c fast
       pg_verifybackup -q base.new
-      pg_dump -h /var/run/postgresql -U mailuser -d MailArchiver \
-        --exclude-table-data='mail_archiver."AttachmentContents"' -f noattach.sql.new
       rm -rf base
       mv base.new base
-      mv noattach.sql.new noattach.sql
       trap - EXIT
       date -Iseconds > last-ok
-      echo "$$(date -Iseconds) ok in $$(( $$(date +%s) - start ))s, base $$(du -sm base | cut -f1) MiB, noattach $$(du -sm noattach.sql | cut -f1) MiB" | tee -a log
+      echo "$$(date -Iseconds) ok in $$(( $$(date +%s) - start ))s, base $$(du -sm base | cut -f1) MiB" | tee -a log
 
 volumes:
   pgsock:
