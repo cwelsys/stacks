@@ -4,7 +4,7 @@ name = "pbox"
 address = "https://host.docker.internal:8120"
 enabled = true
 cpu_warning = 92.0
-disk_warning = 80.0
+disk_warning = 90.0
 
 ##
 
