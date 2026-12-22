@@ -8,9 +8,9 @@ RUN pacman -Syu --noconfirm --needed --quiet git jq nodejs pacman-contrib sudo \
  && install -d -o builder -g builder /repo
 
 USER builder
-RUN git clone -q https://aur.archlinux.org/paru.git /tmp/paru \
- && cd /tmp/paru && makepkg -sir --noconfirm && rm -rf /tmp/paru ~/.cache \
- && repo-add -q /repo/aur.db.tar.gz
+RUN repo-add -q /repo/aur.db.tar.gz \
+ && git clone -q https://aur.archlinux.org/paru.git /tmp/paru \
+ && cd /tmp/paru && makepkg -sir --noconfirm && rm -rf /tmp/paru ~/.cache
 
 USER root
 RUN sed -i 's/^#LocalRepo$/LocalRepo/' /etc/paru.conf \
