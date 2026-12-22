@@ -700,6 +700,9 @@ build_path = "infra/runner"
 image_registry = [
   { domain = "git.cwel.sh", account = "cwel" }
 ]
+include_version_tags = false
+include_commit_tag = false
+extra_args = ["--pull", "--no-cache"]
 
 ##
 
@@ -724,6 +727,22 @@ name = "Stage 1"
 enabled = true
 executions = [
   { execution.type = "GlobalAutoUpdate", execution.params.skip_auto_update = false, enabled = true }
+]
+
+##
+
+[[procedure]]
+name = "rebuild-archlinux"
+description = "Rebuilds the Woodpecker build image so CI containers start close to current."
+tags = ["infra"]
+config.schedule_format = "Cron"
+config.schedule = "0 15 0 * * SUN"
+
+[[procedure.config.stage]]
+name = "Build"
+enabled = true
+executions = [
+  { execution.type = "RunBuild", execution.params.build = "archlinux", enabled = true }
 ]
 
 ##
