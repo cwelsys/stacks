@@ -158,6 +158,7 @@ services:
   redis:
     image: redis:6.2
     container_name: bigcapital-redis
+    command: redis-server --save 3600 1
     volumes:
       - ${DOCKERM}/bigcapital/redis:/data
     networks:
