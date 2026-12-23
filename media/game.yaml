@@ -40,7 +40,7 @@ services:
         restart: true
 
   romm-db:
-    image: mariadb:latest
+    image: mariadb:13.1
     container_name: romm-db
     restart: unless-stopped
     networks:
