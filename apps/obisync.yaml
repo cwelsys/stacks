@@ -1,7 +1,7 @@
 services:
   couchdb:
     container_name: obisync
-    image: couchdb:latest
+    image: couchdb:3.5
     environment:
       - COUCHDB_USER=${COUCHDB_USER}
       - COUCHDB_PASSWORD=${COUCHDB_PASSWORD}
