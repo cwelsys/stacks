@@ -6,7 +6,7 @@
 
 services:
   mongo:
-    image: mongo
+    image: mongo:9.0
     container_name: komo-mongo
     labels:
       komodo.skip:
