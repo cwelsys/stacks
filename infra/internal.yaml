@@ -12,7 +12,6 @@ services:
       # - "8180:8080"
     environment:
       CF_DNS_API_TOKEN: ${CF_DNS_API_TOKEN}
-      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN}
     volumes:
       - ${DOCKERM}/traefik/letsencrypt:/letsencrypt
       - /var/log/traefik/internal:/var/log/traefik:rw

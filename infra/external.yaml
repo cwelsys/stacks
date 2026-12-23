@@ -13,7 +13,6 @@ services:
       CF_DNS_API_TOKEN: ${CF_DNS_API_TOKEN}
       CS_TRAEFIK_BOUNCER_KEY: ${CS_TRAEFIK_BOUNCER_KEY}
       BOUNCER_HOST: ${BOUNCER_HOST}
-      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN}
     volumes:
       - /var/log/traefik/external:/var/log/traefik:rw
       - ${DOCKERM}/traefik/external/static:/etc/traefik:rw
