@@ -20,10 +20,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "media"
 file_paths = ["arr.yaml"]
-environment = """
-SONARR_API_KEY=[[SONARR__API]]
-RADARR_API_KEY=[[RADARR__API]]
-"""
+compose_cmd_wrapper = "secretspec run --scope arr -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -66,9 +63,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "monitor"
 file_paths = ["beszel.yaml"]
-environment = """
-BESZEL_KEY=[[BESZEL__KEY]]
-"""
+compose_cmd_wrapper = "secretspec run --scope beszel -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -83,16 +78,7 @@ repo = "cwelsys/stacks"
 run_directory = "wfg"
 file_paths = ["bigcapital.yaml"]
 ignore_services = ["migrate"]
-environment = """
-BIGCAPITAL_JWT_SECRET=[[BIGCAPITAL__JWT]]
-BIGCAPITAL_DB_ROOT_PASSWORD=[[BIGCAPITAL__MYSQL_ROOT]]
-BIGCAPITAL_GARAGE_RPC=[[BIGCAPITAL__GARAGE_RPC]]
-BIGCAPITAL_GARAGE_ADMIN=[[BIGCAPITAL__GARAGE_ADMIN]]
-BIGCAPITAL_S3_KEY=[[BIGCAPITAL__S3_KEY]]
-BIGCAPITAL_S3_SECRET=[[BIGCAPITAL__S3_SECRET]]
-BIGCAPITAL_PLAID_CLIENT_ID=[[PLAID__CLIENTID]]
-BIGCAPITAL_PLAID_SECRET=[[PLAID__SANDBOXSECRET]]
-"""
+compose_cmd_wrapper = "secretspec run --scope bigcapital -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -151,12 +137,9 @@ repo = "cwelsys/stacks"
 run_directory = "infra"
 file_paths = ["external.yaml"]
 environment = """
-CF_DNS_API_TOKEN=[[CLOUDFLARE__API]]
-INFLUXDB_TOKEN=[[TRAEFIK__INFLUXDB_TOKEN]]
-CF_TRAEFIK_TUNNEL_TOKEN=[[CLOUDFLARE__TUNNEL]]
-CS_TRAEFIK_BOUNCER_KEY=[[CROWDSEC__BOUNCER]]
 BOUNCER_HOST=crowdsec:8080
 """
+compose_cmd_wrapper = "secretspec run --scope external -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -171,9 +154,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "apps"
 file_paths = ["ftp.yaml"]
-environment = """
-SFTPGO_DB_PASS=[[SFTPGO__PASSWORD]]
-"""
+compose_cmd_wrapper = "secretspec run --scope ftp -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -187,16 +168,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "media"
 file_paths = ["game.yaml"]
-environment = """
-ROMM_DB_PW=[[ROMM__ROMMDB]]
-MARIADB_PW=[[ROMM__MARIADB]]
-ROMM_AUTH=[[ROMM__AUTH]]
-SCREENSCRAPER_PW=[[ROMM__SCREENSC]]
-RETROC_API_KEY=[[ROMM__RETRO_CHIEV]]
-STEAMGRID_API_KEY=[[STEAMGRID__API]]
-IGDB_CLIENT_ID=[[ROMM__IGDB_ID]]
-IGDB_CLIENT_SECRET=[[ROMM__IGDB_SECRET]]
-"""
+compose_cmd_wrapper = "secretspec run --scope game -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -225,13 +197,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "infra"
 file_paths = ["git.yaml"]
-environment = """
-FORGEJO_DB_PASS=[[FORGEJO__POSTGRES]]
-WOODPECKER_CLIENT=[[WOODPECKER__CLIENT]]
-WOODPECKER_SECRET=[[WOODPECKER__SECRET]]
-WOODPECKER_AGENT=[[WOODPECKER__AGENT]]
-WOODPECKER_GRPC=[[WOODPECKER__GRPC]]
-"""
+compose_cmd_wrapper = "secretspec run --scope git -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -247,43 +213,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "monitor"
 file_paths = ["homepage.yaml"]
-environment = """
-ABS_API_KEY=[[AUDIOBOOKSHELF__API]]
-BAZARR_API_KEY=[[BAZARR__API]]
-BESZEL_PW=[[BESZEL__PASSWORD]]
-CLOUDFLARE_ACC_ID=[[CLOUDFLARE__ACCOUNT]]
-CLOUDFLARE_API=[[CLOUDFLARE__API]]
-CROWDSEC_PASS=[[CROWDSEC__API]]
-FINNHUB_TOKEN=[[FINNHUB__API]]
-GITEA_API_KEY=[[FORGEJO__HOMEPAGE]]
-GLANCES_PASSWORD=[[GLANCES__PASSWORD]]
-GLUETUN_API_KEY=[[GLUETUN__API]]
-HOMEASS_API_KEY=[[HOMEASSISTANT__API]]
-HP_LOC_LABEL=[[HOMEPAGE__LOCATION]]
-HP_LOC_LAT=[[HOMEPAGE__LAT]]
-HP_LOC_LONG=[[HOMEPAGE__LONG]]
-JELLYFIN_API_KEY=[[JELLYFIN__API]]
-SEERR_API_KEY=[[SEERR__API]]
-KOMO_API_KEY=[[KOMODO__API]]
-KOMO_API_SECRET=[[KOMODO__API_SECRET]]
-LIDARR_API_KEY=[[LIDARR__API]]
-NEXTCLOUD_API_KEY=[[NEXTCLOUD__TOKEN]]
-NEXTCLOUD_PW=[[NEXTCLOUD__PASSWORD]]
-NEXTDNS_API_KEY=[[NEXTDNS__API]]
-OPENWEATHERMAP_TOKEN=[[OPENWEATHERMAP__API]]
-PROTON_ICAL=[[PROTON__ICAL]]
-PROWLARR_API_KEY=[[PROWLARR__API]]
-QBIT_PASSWORD=[[QBITTORRENT__PASSWORD]]
-RADARR_API_KEY=[[RADARR__API]]
-SABNZBD_API_KEY=[[SABNZBD__API]]
-SLSKD_API_KEY=[[SLSK__API]]
-SONARR_API_KEY=[[SONARR__API]]
-STASH_API_KEY=[[STASH__API]]
-TS_API=[[TAILSCALE__API]]
-TUNNEL_ID=[[CLOUDFLARE__TUNNEL_ID]]
-UPTIMEROBOT_API_KEY=[[UPTIMEROBOT__API]]
-WHISPARR_API_KEY=[[WHISPARR__API]]
-"""
+compose_cmd_wrapper = "secretspec run --scope homepage -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -299,10 +229,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "infra"
 file_paths = ["internal.yaml"]
-environment = """
-CF_DNS_API_TOKEN=[[CLOUDFLARE__API]]
-INFLUXDB_TOKEN=[[TRAEFIK__INFLUXDB_TOKEN]]
-"""
+compose_cmd_wrapper = "secretspec run --scope internal -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -331,11 +258,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "media"
 file_paths = ["jellyfin.yaml"]
-environment = """
-JELLYPG_PASS=[[JELLYSTAT__POSTGRES]]
-JELLYS_JWT=[[JELLYSTAT__JWT]]
-MEILI_KEY=[[JELLFIN__MEILI]]
-"""
+compose_cmd_wrapper = "secretspec run --scope jellyfin -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -377,12 +300,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "wfg"
 file_paths = ["mail-archiver.yaml"]
-environment = """
-MAILARCHIVER_PG_PASSWORD=[[MAILARCHIVER__PG]]
-MAILARCHIVER_CRED_KEY=[[MAILARCHIVER__CREDKEY]]
-MAILARCHIVER_ADMIN_PASSWORD=[[MAILARCHIVER__ADMIN]]
-MAILARCHIVER_GRAPH_SECRET=[[MAILARCHIVER__GRAPHSECRET]]
-"""
+compose_cmd_wrapper = "secretspec run --scope mail-archiver -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -396,9 +314,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "bots"
 file_paths = ["membarr.yaml"]
-environment = """
-MEMBARR_TOKEN=[[DISCORD__MEMBARR]]
-"""
+compose_cmd_wrapper = "secretspec run --scope membarr -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -442,10 +358,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "bots"
 file_paths = ["muse.yaml"]
-environment = """
-GOOGLE_API=[[GOOGLE__API]]
-MUSE_TOKEN=[[DISCORD__MUSE]]
-"""
+compose_cmd_wrapper = "secretspec run --scope muse -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -492,10 +405,7 @@ repo = "cwelsys/stacks"
 run_directory = "apps"
 file_paths = ["obisync.yaml"]
 ignore_services = ["couchdb-init"]
-environment = """
-COUCHDB_USER=[[OBISYNC__USER]]
-COUCHDB_PASSWORD=[[OBISYNC__PASS]]
-"""
+compose_cmd_wrapper = "secretspec run --scope obisync -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -509,9 +419,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "bots"
 file_paths = ["redbot.yaml"]
-environment = """
-REDBOT_TOKEN=[[DISCORD__REDBOT]]
-"""
+compose_cmd_wrapper = "secretspec run --scope redbot -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -641,10 +549,8 @@ run_directory = "media"
 file_paths = ["tortun.yaml"]
 environment = """
 QBIT_USERNAME=admin
-QBIT_PASSWORD=[[QBITTORRENT__PASSWORD]]
-WIREGUARD_PRIVATE_KEY=[[PROTON__WIREGUARD]]
-GLUETUN_APIKEY=[[GLUETUN__API]]
 """
+compose_cmd_wrapper = "secretspec run --scope tortun -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -659,10 +565,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "wfg"
 file_paths = ["gateway.yaml"]
-environment = """
-WFG_TSKEY=[[BIGCAPITAL__TSKEY]]
-CF_DNS_API_TOKEN=[[CLOUDFLARE__API]]
-"""
+compose_cmd_wrapper = "secretspec run --scope wfg-gateway -- [[COMPOSE_COMMAND]]"
 
 ##
 
