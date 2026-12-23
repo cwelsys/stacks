@@ -612,9 +612,7 @@ git_account = "cwelsys"
 repo = "cwelsys/stacks"
 run_directory = "monitor"
 file_paths = ["speed.yaml"]
-environment = """
-SPEED_API=[[SPEEDTEST__API]]
-"""
+compose_cmd_wrapper = "secretspec run --scope speed -- [[COMPOSE_COMMAND]]"
 
 ##
 
@@ -646,25 +644,6 @@ QBIT_USERNAME=admin
 QBIT_PASSWORD=[[QBITTORRENT__PASSWORD]]
 WIREGUARD_PRIVATE_KEY=[[PROTON__WIREGUARD]]
 GLUETUN_APIKEY=[[GLUETUN__API]]
-"""
-
-##
-
-[[stack]]
-name = "umami"
-tags = ["apps", "analytics", "public"]
-deploy = true
-[stack.config]
-server = "pbox"
-poll_for_updates = true
-auto_update = true
-git_account = "cwelsys"
-repo = "cwelsys/stacks"
-run_directory = "apps"
-file_paths = ["umami.yaml"]
-environment = """
-UMAMI_APP_SECRET=[[UMAMI__SECRET]]
-UMAMI_DB_PASSWORD=[[UMAMI__POSTGRES]]
 """
 
 ##
