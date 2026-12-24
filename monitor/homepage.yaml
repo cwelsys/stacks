@@ -84,7 +84,7 @@ services:
       - /run
 
   komo-updates:
-    image: python:3.12-slim
+    image: python:3.15-slim
     container_name: komo-updates
     restart: unless-stopped
     command: >
