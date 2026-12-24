@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>cwel/renovate-config"],
+  "automerge": false,
+  "docker-compose": {
+    "managerFilePatterns": ["/^(apps|bots|infra|media|monitor|wfg)/[^/]+\\.yaml$/"]
+  },
+  "packageRules": [
+    {
+      "description": "One PR per stack, since merging deploys it",
+      "matchManagers": ["docker-compose"],
+      "groupName": "{{packageFile}}",
+      "groupSlug": "{{packageFile}}"
+    },
+    {
+      "description": "A new major needs a dump and restore, not just a new tag",
+      "matchManagers": ["docker-compose"],
+      "matchPackageNames": ["couchdb", "dxflrs/garage", "mariadb", "mongo", "mysql", "postgres", "prodrigestivill/postgres-backup-local"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Bigcapital is upgraded by hand, and decides these versions",
+      "matchFileNames": ["wfg/bigcapital.yaml"],
+      "matchPackageNames": ["bigcapitalhq/server", "bigcapitalhq/webapp", "gotenberg/gotenberg", "mariadb", "redis"],
+      "enabled": false
+    }
+  ]
+}
