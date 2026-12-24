@@ -20,6 +20,11 @@
       "enabled": false
     },
     {
+      "description": "Even minors are nginx's stable line",
+      "matchPackageNames": ["nginx"],
+      "allowedVersions": "/^\\d+\\.\\d*[02468]\\./"
+    },
+    {
       "description": "Bigcapital is upgraded by hand, and decides these versions",
       "matchFileNames": ["wfg/bigcapital.yaml"],
       "matchPackageNames": ["bigcapitalhq/server", "bigcapitalhq/webapp", "gotenberg/gotenberg", "mariadb", "redis"],
