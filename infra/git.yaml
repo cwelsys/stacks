@@ -26,6 +26,7 @@ services:
       FORGEJO__repository__DEFAULT_PRIVATE: last
       FORGEJO__repository__ENABLE_PUSH_CREATE_USER: true
       FORGEJO__repository__ENABLE_PUSH_CREATE_ORG: true
+      FORGEJO__repository_0x2E_pull_0x2D_request__POPULATE_SQUASH_COMMENT_WITH_COMMIT_MESSAGES: true
       FORGEJO__actions__ENABLED: false
       FORGEJO__webhook__ALLOWED_HOST_LIST: external,loopback,private
       FORGEJO__security__INSTALL_LOCK: true
@@ -103,7 +104,7 @@ services:
     environment:
       WOODPECKER_SERVER: woodpecker:9000
       WOODPECKER_AGENT_SECRET: ${WOODPECKER_AGENT}
-      WOODPECKER_MAX_WORKFLOWS: 1
+      WOODPECKER_MAX_WORKFLOWS: 2
       WOODPECKER_BACKEND_DOCKER_HOST: tcp://psock:2375
       TZ: ${TZ}
     volumes:
