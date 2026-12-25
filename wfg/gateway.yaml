@@ -1,6 +1,6 @@
 services:
   wfg-gw:
-    image: tailscale/tailscale:v1.102.5
+    image: tailscale/tailscale:v1.106.6
     container_name: wfg-gw
     hostname: wfg-gw
     environment:
@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
 
   traefikw:
-    image: traefik:v3.7.14
+    image: traefik:v3.8.3
     container_name: traefikw
     network_mode: service:wfg-gw
     depends_on:
