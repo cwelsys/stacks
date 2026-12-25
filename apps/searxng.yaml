@@ -24,7 +24,7 @@ services:
         max-file: '1'
 
   sx-valkey:
-    image: docker.io/valkey/valkey:8-alpine
+    image: docker.io/valkey/valkey:9-alpine
     container_name: sx-valkey
     restart: unless-stopped
     networks:
