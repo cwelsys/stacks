@@ -9,9 +9,9 @@
     {
       "description": "One PR per stack, since merging deploys it",
       "matchManagers": ["docker-compose"],
-      "groupName": "{{packageFile}}",
-      "groupSlug": "{{packageFile}}",
-      "commitMessageSuffix": "{{#unless isGroup}}in {{packageFile}}{{/unless}}"
+      "groupName": "images",
+      "groupSlug": "{{{replace '^.*/|\\.yaml$' '' packageFile}}}",
+      "commitMessagePrefix": "{{{replace '^.*/|\\.yaml$' '' packageFile}}}:"
     },
     {
       "description": "A new major needs a dump and restore, not just a new tag",
