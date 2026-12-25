@@ -95,6 +95,9 @@ services:
       - PGID=1000
       - UMASK=002
       - TZ=${TZ}
+      - WHISPARR__SERVER__ALLOWEDHOSTS=whisparr.${CASA},whisparr
+      - WHISPARR__SERVER__TRUSTEDNETWORKS=172.20.0.0/24
+      - WHISPARR__AUTH__TRUSTCGNATIPADDRESSES=true
       - TP_HOTIO=true
       - TP_COMMUNITY_THEME=true
       - TP_THEME=catppuccin-mocha
@@ -115,6 +118,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=${TZ}
+      - PROWLARR__SERVER__ALLOWEDHOSTS=prowlarr.${CASA},prowlarr
       - DOCKER_MODS=ghcr.io/themepark-dev/theme.park:prowlarr
       - TP_COMMUNITY_THEME=true
       - TP_THEME=catppuccin-mocha
