@@ -223,6 +223,7 @@ services:
       - ${DOCKERM}/recyclarr:/config
     environment:
       - TZ=${TZ}
+      - RECYCLARR_API_KEY=${RECYCLARR_API_KEY}
 
   dispatcharr:
     image: ghcr.io/dispatcharr/dispatcharr:latest
