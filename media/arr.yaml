@@ -32,6 +32,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=${TZ}
+      - RADARR__SERVER__ALLOWEDHOSTS=radarr.${CASA},radarr
       - DOCKER_MODS=ghcr.io/themepark-dev/theme.park:radarr
       - TP_COMMUNITY_THEME=true
       - TP_THEME=catppuccin-mocha
@@ -59,6 +60,9 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=${TZ}
+      - LIDARR__SERVER__ALLOWEDHOSTS=lidarr.${CASA},lidarr
+      - LIDARR__SERVER__TRUSTEDNETWORKS=172.20.0.0/24
+      - LIDARR__AUTH__TRUSTCGNATIPADDRESSES=true
       - DOCKER_MODS=ghcr.io/themepark-dev/theme.park:lidarr
       - TP_COMMUNITY_THEME=true
       - TP_THEME=catppuccin-mocha
